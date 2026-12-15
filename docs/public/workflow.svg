@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="180" viewBox="0 0 896 180">
+<title>DesignStudio editing workflow</title>
+<rect width="896" height="180" rx="18" fill="#111728"/>
+<text x="25" y="38" font-size="14" letter-spacing="2.4" font-family="monospace" fill="#c9b5ff">DESIGNSTUDIO · EDITING WORKFLOW</text>
+<g fill="#212940" stroke="#474e71"><rect x="25" y="58" width="193" height="94" rx="12"/><rect x="243" y="58" width="193" height="94" rx="12"/><rect x="461" y="58" width="193" height="94" rx="12"/><rect x="679" y="58" width="192" height="94" rx="12"/></g>
+<g stroke="#c9b5ff" fill="none" stroke-width="2"><path d="M221 104h17m-6-5 6 5-6 5 M439 104h17m-6-5 6 5-6 5 M657 104h17m-6-5 6 5-6 5"/></g>
+<g font-family="system-ui,sans-serif"><g font-size="20" font-weight="700" fill="#fff"><text x="41" y="98">01 / Import</text><text x="259" y="98">02 / Arrange</text><text x="477" y="98">03 / Refine</text><text x="695" y="98">04 / Export</text></g><g font-size="14" fill="#d4dcf5"><text x="41" y="123">Photo or blank canvas</text><text x="259" y="123">Layers, text, shapes</text><text x="477" y="123">Adjustments or local AI</text><text x="695" y="123">Save the result locally</text></g></g>
+</svg>

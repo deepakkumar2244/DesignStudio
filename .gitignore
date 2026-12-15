@@ -1,0 +1,49 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# next
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# models (downloaded once by scripts/download_models.py; see ai/models.registry.json)
+/models/*
+!/models/README.md
+apps/web/public/models/*
+!apps/web/public/models/.gitkeep
+# onnxruntime-web WASM runtime (copied by apps/web/scripts/copy-ort.mjs)
+apps/web/public/ort/
+# AI job inputs/results (local dev)
+.data/
+
+# tests
+coverage/
+playwright-report/
+test-results/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+.next-build/
+
+# Windows release output and editor production cache
+/dist/
+.next-release/

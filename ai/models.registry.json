@@ -1,0 +1,313 @@
+{
+  "$comment": "Every AI model the product may use. Read by scripts/download_models.py, workers/ai (dsai.core.registry), apps/api and apps/web (lib/ai/registry.ts). Only commercial-safe licenses. See docs/SELF_HOSTED_AI.md section 0.",
+  "version": 1,
+  "allowedLicenses": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CreativeML-OpenRAIL-M",
+    "CreativeML-OpenRAIL++-M",
+    "own"
+  ],
+  "bannedModels": [
+    { "pattern": "rmbg", "reason": "BRIA RMBG-1.4 / 2.0: non-commercial license" },
+    { "pattern": "codeformer", "reason": "CodeFormer: non-commercial license (S-Lab)" },
+    { "pattern": "flux.1-dev", "reason": "FLUX.1 dev: non-commercial license" },
+    { "pattern": "flux.1-fill-dev", "reason": "FLUX.1 Fill dev: non-commercial license" },
+    { "pattern": "segformer", "reason": "SegFormer: NVIDIA non-commercial license" },
+    { "pattern": "depth-anything-v2-base", "reason": "Depth Anything V2 Base: CC-BY-NC-4.0" },
+    { "pattern": "depth-anything-v2-large", "reason": "Depth Anything V2 Large: CC-BY-NC-4.0" },
+    { "pattern": "nllb", "reason": "NLLB: CC-BY-NC-4.0" },
+    { "pattern": "ultralytics", "reason": "Ultralytics YOLO: AGPL-3.0" },
+    { "pattern": "yolov5", "reason": "Ultralytics YOLO: AGPL-3.0" },
+    { "pattern": "yolov8", "reason": "Ultralytics YOLO: AGPL-3.0" },
+    { "pattern": "yolo11", "reason": "Ultralytics YOLO: AGPL-3.0" }
+  ],
+  "models": [
+    {
+      "id": "yunet-face",
+      "name": "YuNet face detector (2023mar)",
+      "tasks": ["face-detect"],
+      "features": ["2.8", "2.17", "2.18"],
+      "tier": 1,
+      "runtime": "opencv-dnn",
+      "targets": ["server"],
+      "license": "MIT",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/LICENSE",
+      "homepage": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+      "files": [
+        {
+          "path": "face_detection_yunet_2023mar.onnx",
+          "url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+          "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+          "size": 232589
+        }
+      ],
+      "notes": "cv2.FaceDetectorYN. Face boxes for face restore, smart crop and seam-carving protection."
+    },
+    {
+      "id": "mediapipe-face-landmarker",
+      "name": "MediaPipe Face Landmarker (478 points + blendshapes)",
+      "tasks": ["face-landmarks"],
+      "features": ["2.8", "2.9"],
+      "tier": 1,
+      "runtime": "mediapipe-web",
+      "targets": ["web"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+      "homepage": "https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker",
+      "files": [
+        {
+          "path": "face_landmarker.task",
+          "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+          "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+          "size": 3758596
+        }
+      ],
+      "notes": "Retouch masks (skin, eyes, teeth, lips), face-aware reshape, morph."
+    },
+    {
+      "id": "mediapipe-selfie-multiclass",
+      "name": "MediaPipe selfie multiclass segmentation 256x256",
+      "tasks": ["portrait-segment"],
+      "features": ["2.1", "2.4", "2.8", "2.10"],
+      "tier": 1,
+      "runtime": "mediapipe-web",
+      "targets": ["web"],
+      "license": "Apache-2.0",
+      "licenseStatus": "check",
+      "licenseUrl": "https://storage.googleapis.com/mediapipe-assets/Model%20Card%20Multiclass%20Segmentation.pdf",
+      "homepage": "https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter",
+      "files": [
+        {
+          "path": "selfie_multiclass_256x256.tflite",
+          "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+          "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+          "size": 16371837
+        }
+      ],
+      "notes": "Classes: background, hair, body-skin, face-skin, clothes, others. People only; 256 px mask needs guided-filter refinement. License: owner must confirm the model card before release."
+    },
+    {
+      "id": "mediapipe-canonical-face",
+      "name": "MediaPipe canonical face mesh (468 vertices)",
+      "tasks": ["head-pose"],
+      "features": ["2.9"],
+      "tier": 0,
+      "runtime": "data",
+      "targets": ["web", "server"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+      "homepage": "https://github.com/google-ai-edge/mediapipe/tree/master/mediapipe/modules/face_geometry/data",
+      "files": [
+        {
+          "path": "canonical_face_model.obj",
+          "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj",
+          "sha256": "8bac80443397e113f41a8b565ea72c59390bc031d9defab289dba7bc0c54e618",
+          "size": 45999
+        }
+      ],
+      "notes": "3D mesh, not a neural network. Head pose with cv2.solvePnP, placing glasses/stickers."
+    },
+    {
+      "id": "u2netp",
+      "name": "U²-Netp (small salient object segmentation)",
+      "tasks": ["bg-remove", "select-subject"],
+      "features": ["2.1", "2.11"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["web", "server"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/xuebinqin/U-2-Net/blob/master/LICENSE",
+      "homepage": "https://github.com/xuebinqin/U-2-Net",
+      "files": [
+        {
+          "path": "u2netp/u2netp.onnx",
+          "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+          "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+          "size": 4574861
+        }
+      ],
+      "notes": "Fast fallback cutout, 320 px input."
+    },
+    {
+      "id": "birefnet-lite",
+      "name": "BiRefNet lite (fp16, browser)",
+      "tasks": ["bg-remove", "select-subject"],
+      "features": ["2.1", "2.11", "2.17"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["web"],
+      "license": "MIT",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE",
+      "homepage": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX",
+      "files": [
+        {
+          "path": "birefnet-lite/model_fp16.onnx",
+          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx",
+          "sha256": "d39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402",
+          "size": 114538221
+        }
+      ],
+      "notes": "Default cutout model in the browser (WebGPU, WASM fallback). 1024 px input."
+    },
+    {
+      "id": "birefnet-lite-fp32",
+      "name": "BiRefNet lite (fp32, server CPU)",
+      "tasks": ["bg-remove", "select-subject"],
+      "features": ["2.1", "2.11", "2.17", "2.18"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["server"],
+      "license": "MIT",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE",
+      "homepage": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX",
+      "files": [
+        {
+          "path": "birefnet-lite/model.onnx",
+          "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx",
+          "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+          "size": 224005088
+        }
+      ],
+      "notes": "HD cutouts and batch product photos on the Python service."
+    },
+    {
+      "id": "lama",
+      "name": "LaMa inpainting (OpenCV Zoo build, 2025jan)",
+      "tasks": ["inpaint", "outpaint"],
+      "features": ["2.2", "2.3", "2.4", "2.14"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["server"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://huggingface.co/opencv/inpainting_lama/blob/main/LICENSE",
+      "homepage": "https://huggingface.co/opencv/inpainting_lama",
+      "files": [
+        {
+          "path": "lama/inpainting_lama_2025jan.onnx",
+          "url": "https://huggingface.co/opencv/inpainting_lama/resolve/main/inpainting_lama_2025jan.onnx",
+          "sha256": "7df918ac3921d3daf0aae1d219776cf0dc4e4935f035af81841b40adcf74fdf2",
+          "size": 92591623
+        }
+      ],
+      "notes": "512x512 input; crop a padded box around the mask, inpaint, paste back with a feathered blend."
+    },
+    {
+      "id": "sam2.1-tiny",
+      "name": "SAM 2.1 Hiera tiny (encoder on server, decoder in browser)",
+      "tasks": ["click-select"],
+      "features": ["2.4", "2.11"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["web", "server"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://huggingface.co/facebook/sam2.1-hiera-tiny",
+      "homepage": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX",
+      "files": [
+        {
+          "path": "sam2.1-tiny/vision_encoder.onnx",
+          "url": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/vision_encoder.onnx",
+          "sha256": "4f30aacd3aaefbca81a0b7fe4c1fc96345570ea0a6f80ced599493d1b3be2e8c",
+          "size": 354238,
+          "targets": ["server"]
+        },
+        {
+          "path": "sam2.1-tiny/vision_encoder.onnx_data",
+          "url": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/vision_encoder.onnx_data",
+          "sha256": "e83df9866a5afe68ea7f0f721f18f65137fc3acbf0da1c74e946d363e09c69cc",
+          "size": 134084864,
+          "targets": ["server"]
+        },
+        {
+          "path": "sam2.1-tiny/prompt_encoder_mask_decoder.onnx",
+          "url": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/prompt_encoder_mask_decoder.onnx",
+          "sha256": "874414704c5d686db7d206a35f6e15d26563d50c8c4468fccc6739bd7e491dcf",
+          "size": 213114
+        },
+        {
+          "path": "sam2.1-tiny/prompt_encoder_mask_decoder.onnx_data",
+          "url": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX/resolve/main/onnx/prompt_encoder_mask_decoder.onnx_data",
+          "sha256": "e9874d900dd4134ed60eab1e97910327c2419e0b2954485d8fd6e7f1a1470f47",
+          "size": 20958208
+        }
+      ],
+      "notes": "Upstream weights facebook/sam2.1-hiera-tiny are Apache-2.0. Cache the image embedding per image."
+    },
+    {
+      "id": "depth-anything-v2-small",
+      "name": "Depth Anything V2 Small (int8)",
+      "tasks": ["depth"],
+      "features": ["2.10"],
+      "tier": 1,
+      "runtime": "onnx",
+      "targets": ["web", "server"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+      "homepage": "https://huggingface.co/onnx-community/depth-anything-v2-small",
+      "files": [
+        {
+          "path": "depth-anything-v2-small/model_quantized.onnx",
+          "url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx",
+          "sha256": "fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d",
+          "size": 27258801
+        }
+      ],
+      "notes": "Only the Small variant is Apache-2.0; Base and Large are banned."
+    },
+    {
+      "id": "realesr-general-x4v3",
+      "name": "Real-ESRGAN realesr-general-x4v3",
+      "tasks": ["upscale"],
+      "features": ["2.7"],
+      "tier": 1,
+      "runtime": "torch",
+      "targets": ["server"],
+      "license": "BSD-3-Clause",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "homepage": "https://github.com/xinntao/Real-ESRGAN",
+      "files": [
+        {
+          "path": "realesrgan/realesr-general-x4v3.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth",
+          "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+          "size": 4885111
+        }
+      ],
+      "notes": "PyTorch weights (SRVGGNetCompact); export to ONNX in Batch S3 for CPU speed."
+    },
+    {
+      "id": "opencv-js",
+      "name": "OpenCV.js 4.10.0 (WASM build)",
+      "tasks": ["classical"],
+      "features": ["2.1", "2.2", "2.11", "2.13", "2.16"],
+      "tier": 0,
+      "runtime": "wasm-lib",
+      "targets": ["web"],
+      "license": "Apache-2.0",
+      "licenseStatus": "verified",
+      "licenseUrl": "https://github.com/opencv/opencv/blob/4.x/LICENSE",
+      "homepage": "https://docs.opencv.org/4.10.0/",
+      "files": [
+        {
+          "path": "opencv/opencv-4.10.0.js",
+          "url": "https://docs.opencv.org/4.10.0/opencv.js",
+          "sha256": "e9aa95159522347410aba2321a72b19a71764de737b29030a341439ab60ea724",
+          "size": 10378211
+        }
+      ],
+      "notes": "Tier 0 in the browser: grabCut, inpaint, flood fill, morphology. Loaded inside a Web Worker."
+    }
+  ]
+}

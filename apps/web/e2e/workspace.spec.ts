@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+
+test("desktop workspace imports directly and exposes contextual tools", async ({ page }, testInfo) => {
+  await page.goto("/editor/new");
+  await expect(page.locator('[data-engine-status="ready"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Start with an image" })).toBeVisible();
+  const bytes = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 160;
+    canvas.height = 120;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas unavailable");
+    context.fillStyle = "#426cbb";
+    context.fillRect(0, 0, 160, 120);
+    return canvas.toDataURL().split(",")[1] ?? "";
+  });
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Import image", exact: true }).click();
+  await (await chooser).setFiles({ name: "Workspace photo.png", mimeType: "image/png", buffer: Buffer.from(bytes, "base64") });
+  const toolbar = page.getByRole("toolbar", { name: "Canvas tools" });
+  await expect(toolbar.getByRole("button", { name: "Remove BG", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Quick AI edits" })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("desktop-workspace.png"), animations: "disabled" });
+  await page.getByRole("button", { name: "Search tools and commands (Ctrl+K)" }).click();
+  const search = page.getByRole("combobox", { name: "Search tools and commands" });
+  await expect(search).toBeFocused();
+  await search.fill("background remover");
+  await expect(page.getByRole("listbox", { name: "Results" }).getByRole("option").first()).toContainText(/Remove BG|Background Remover/);
+  await search.press("Escape");
+  await expect(search).toBeHidden();
+  const properties = page.getByRole("complementary", { name: "Properties" });
+  await page.getByRole("button", { name: "Toggle properties panel" }).click();
+  await expect(properties).toBeHidden();
+  await page.getByRole("button", { name: "Toggle properties panel" }).click();
+  await expect(properties).toBeVisible();
+  const focus = page.getByRole("button", { name: "Focus mode", exact: true });
+  await focus.click();
+  await expect(page.getByRole("tablist", { name: "Editor tools" })).toBeHidden();
+  await expect(properties).toBeHidden();
+  await expect(page.getByTestId("canvas-area")).toBeVisible();
+  await focus.click();
+  await expect(page.getByRole("tablist", { name: "Editor tools" })).toBeVisible();
+  await toolbar.getByRole("button", { name: "Remove BG", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Background Remover" })).toBeVisible();
+});
+
+test("narrow workspace keeps the canvas and main actions reachable", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto("/editor/new");
+  await expect(page.locator('[data-engine-status="ready"]')).toBeVisible();
+  await expect(page.getByRole("button", { name: "Export" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Import image" })).toBeInViewport();
+  const anyOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(anyOverflow).toBe(false);
+  await page.screenshot({ path: testInfo.outputPath("narrow-workspace.png"), animations: "disabled" });
+  await page.getByRole("tab", { name: "AI Tools" }).click();
+  await expect(page.getByRole("tabpanel", { name: "AI Tools" })).toBeVisible();
+  await page.getByRole("button", { name: "Close panel" }).click();
+  await expect(page.getByTestId("canvas-area")).toBeVisible();
+});

@@ -1,0 +1,22 @@
+DesignStudio for Windows
+
+Open DesignStudio from the Windows Start menu. The editor runs on your PC.
+The Windows launcher uses a dedicated Edge app window when available. If Edge
+is unavailable, it opens your default browser.
+
+AI models
+In the editor, choose AI Tools > AI models on this device. Click Download beside
+the tool you want. Start with Subject Cutout and Face Detection, or select only
+the tools you need. Download progress appears in the panel; you can close the
+panel while the app finishes. Once a model says Ready offline you can use it
+without internet. No paid AI API or account is required and your photos stay
+on this PC. Internet is needed only to download optional weights.
+
+The Start menu shortcut and tray also open the local model manager. If a download
+fails, make sure you are online and have free disk space, then click Retry.
+Use the system tray icon to exit DesignStudio. Its local AI and editor services
+stop together.
+
+App data, downloaded models and the dedicated Edge profile are under
+%LOCALAPPDATA%\DesignStudio\Data. Updating the app does not erase that data.
+

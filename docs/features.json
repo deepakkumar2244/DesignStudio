@@ -1,0 +1,138 @@
+{
+  "project": "DesignStudio",
+  "version": 1,
+  "statusValues": ["todo", "in_progress", "done"],
+  "priorityValues": ["P0", "P1", "P2"],
+  "runsOnValues": ["browser", "server", "gpu"],
+  "modules": [
+    {
+      "id": "design-editor",
+      "name": "Design editor (Canva-like)",
+      "features": [
+        { "id": "canvas-basic", "name": "Canvas with custom size, zoom, pan", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Fabric.js", "status": "done" },
+        { "id": "rulers-grid-snap", "name": "Rulers, grid, snapping, smart guides", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "Fabric.js custom", "status": "done" },
+        { "id": "text-tool", "name": "Text with Google Fonts, size, color, spacing, align", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Fabric Textbox + Google Fonts API", "status": "done" },
+        { "id": "text-effects", "name": "Text effects: shadow, outline, curved, neon", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "Fabric + custom path text", "status": "todo" },
+        { "id": "custom-font-upload", "name": "Custom font upload", "phase": 2, "priority": "P2", "runsOn": "browser", "tech": "FontFace API", "status": "todo" },
+        { "id": "shapes", "name": "Shapes, lines, arrows", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Fabric", "status": "done" },
+        { "id": "image-upload", "name": "Image upload and place", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "File API", "status": "done" },
+        { "id": "layers-panel", "name": "Layers panel: order, lock, hide, rename", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "React + zustand", "status": "done" },
+        { "id": "group-align", "name": "Group/ungroup, align, distribute", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "Fabric", "status": "done" },
+        { "id": "undo-redo", "name": "Undo/redo command history", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Command pattern", "status": "done" },
+        { "id": "multi-page", "name": "Multiple pages", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "Project schema pages[]", "status": "todo" },
+        { "id": "icons-elements", "name": "Icons, stickers, frames, QR code, charts", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "Lucide, qrcode, chart lib", "status": "todo" },
+        { "id": "templates", "name": "Templates by size (Instagram, YouTube, poster, card, resume)", "phase": 2, "priority": "P0", "runsOn": "server", "tech": "Templates stored as project JSON", "status": "todo" },
+        { "id": "brand-kit", "name": "Brand kit: colors, fonts, logos", "phase": 2, "priority": "P1", "runsOn": "server", "tech": "API + DB", "status": "todo" },
+        { "id": "magic-resize", "name": "Magic resize to other sizes", "phase": 3, "priority": "P1", "runsOn": "browser", "tech": "Layout scaling + anchor rules", "status": "todo" },
+        { "id": "autosave-versions", "name": "Autosave and version history", "phase": 2, "priority": "P1", "runsOn": "server", "tech": "Debounced save + versions table", "status": "todo" },
+        { "id": "animation", "name": "Element animations and page transitions", "phase": 5, "priority": "P2", "runsOn": "browser", "tech": "GSAP-style timeline", "status": "todo" }
+      ]
+    },
+    {
+      "id": "photo-editing",
+      "name": "Photo editing (Photoshop-like)",
+      "features": [
+        { "id": "crop-rotate", "name": "Crop, rotate, flip, straighten", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Fabric + canvas", "status": "done" },
+        { "id": "basic-adjust", "name": "Brightness, contrast, saturation, exposure, temperature", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "WebGL shaders", "status": "done" },
+        { "id": "filter-presets", "name": "Filter presets / LUTs", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "WebGL 3D LUT", "status": "done" },
+        { "id": "blur-sharpen", "name": "Blur (gaussian, motion, tilt-shift), sharpen, vignette, grain", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "WebGL shaders", "status": "done" },
+        { "id": "auto-enhance", "name": "1-click auto enhance", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "OpenCV.js CLAHE + white balance", "status": "done" },
+        { "id": "curves-levels-hsl", "name": "Curves, levels, HSL", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "WebGL", "status": "done" },
+        { "id": "blend-modes", "name": "Layer blend modes and opacity", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Canvas globalCompositeOperation", "status": "done" },
+        { "id": "layer-masks", "name": "Layer masks and clipping masks", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Fabric clipPath + alpha mask", "status": "todo" },
+        { "id": "selection-tools", "name": "Lasso, magic wand, color range", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Magic wand, color range and lasso exist inside the AI mask editor (Batch S1); canvas-wide selections not built yet", "status": "in_progress" },
+        { "id": "brush-eraser", "name": "Brush, eraser, gradient, paint bucket", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Fabric free drawing", "status": "todo" },
+        { "id": "healing-clone", "name": "Healing brush, clone stamp, spot removal", "phase": 4, "priority": "P2", "runsOn": "browser", "tech": "OpenCV.js inpaint (Telea)", "status": "todo" },
+        { "id": "color-grading-lut", "name": "Split toning, duotone and .cube LUT import", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Baked 3D LUT in WebGL worker", "status": "done" },
+        { "id": "art-filters", "name": "Art filters: sketch, oil paint, cartoon, watercolor, poster, pixel", "phase": 4, "priority": "P2", "runsOn": "browser", "tech": "Kuwahara + colour-dodge sketch in worker", "status": "done" },
+        { "id": "psd-import", "name": "Basic PSD import", "phase": 5, "priority": "P2", "runsOn": "browser", "tech": "ag-psd", "status": "todo" }
+      ]
+    },
+    {
+      "id": "vector",
+      "name": "Vector tools (Illustrator-like)",
+      "features": [
+        { "id": "pen-tool", "name": "Pen tool with bezier and node editing", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "Fabric Path + custom handles", "status": "todo" },
+        { "id": "boolean-ops", "name": "Union, subtract, intersect, exclude", "phase": 4, "priority": "P1", "runsOn": "browser", "tech": "paper.js boolean ops", "status": "todo" },
+        { "id": "gradient-pattern", "name": "Gradient and pattern fills, stroke styles", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "Fabric Gradient/Pattern", "status": "todo" },
+        { "id": "text-to-outline", "name": "Text to outline", "phase": 4, "priority": "P2", "runsOn": "browser", "tech": "opentype.js", "status": "todo" },
+        { "id": "svg-import-export", "name": "SVG import and export", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "Fabric loadSVG/toSVG", "status": "done" },
+        { "id": "image-trace", "name": "Image trace raster to vector", "phase": 4, "priority": "P2", "runsOn": "server", "tech": "VTracer", "status": "todo" }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI features (premium elsewhere, free/low here; self-hosted only, see docs/SELF_HOSTED_AI.md)",
+      "features": [
+        { "id": "bg-remove", "name": "Background remover", "phase": 2, "priority": "P0", "runsOn": "server", "tech": "Fast: grabCut; Best: BiRefNet-lite ONNX on our CPU service; foreground stroke guidance, guided-filter alpha refinement and edge colour cleanup; restore/erase refine brush; transparent / colour / blurred background", "credits": 0, "status": "done", "batch": "S1" },
+        { "id": "select-subject", "name": "Select subject / click-to-segment", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Select Subject (U2-Netp fast, BiRefNet-lite best) + Click Select with SAM 2.1 tiny (encoder and decoder on our CPU service, embedding cached per image; next click ~0.1 s)", "credits": 0, "status": "done", "batch": "S1" },
+        { "id": "magic-eraser", "name": "Magic eraser / object remove", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "Fast: cv2.inpaint Telea (spots) / OpenCV xphoto frequency-selective reconstruction (areas); Best: LaMa ONNX on CPU on a padded 512 crop; grain match, solid replacement within the selected object and feathering in the optional outer padding", "credits": 1, "status": "done", "batch": "S1" },
+        { "id": "upscale", "name": "AI upscale 2x / 4x", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "Upscale done (S3): Lanczos + unsharp (fast); Real-ESRGAN general x4v3 (BSD-3) read from the .pth with a restricted unpickler, rebuilt as ONNX (no PyTorch), 224 px tiles on CPU (best); 2x / 4x, max 40 MP, same place on the page", "credits": 1, "status": "done", "batch": "S3" },
+        { "id": "face-restore", "name": "Face restore", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Face Retouch done (S3): YuNet (MIT) faces + 5 landmarks, skin smoothing by frequency separation, brighter eyes, whiter teeth; fast tier smooths all skin. Face restoration (GFPGAN v1.4) waits for an owner license check (it contains StyleGAN2-derived code under NVIDIA non-commercial terms)", "credits": 1, "status": "in_progress", "batch": "S3" },
+        { "id": "ocr", "name": "Extract text from image", "phase": 3, "priority": "P2", "runsOn": "server", "tech": "PaddleOCR / Tesseract on CPU", "credits": 0, "status": "todo", "batch": "S5" },
+        { "id": "color-palette", "name": "Color palette from image", "phase": 2, "priority": "P2", "runsOn": "browser", "tech": "k-means", "credits": 0, "status": "todo" },
+        { "id": "colorize", "name": "Black & white to color", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "Zhang colorization via cv2.dnn (BSD-2), DeOldify (MIT). Not built in S3: needs a ~129 MB model download (owner to approve, disk space is low)", "credits": 1, "status": "todo", "batch": "S3" },
+        { "id": "generative-fill", "name": "Generative fill / expand image", "phase": 5, "priority": "P1", "runsOn": "server", "tech": "Expand Image done (S2): mirror + distance blur (fast), LaMa outpainting in rings on 512 windows (best), ratio presets, bounded preview buffers, outside-only seam blend, original pixels untouched; prompt-driven inpainting is separate and not yet built", "credits": 4, "status": "in_progress", "batch": "S2/S6" },
+        { "id": "text-to-image", "name": "Text to image", "phase": 5, "priority": "P1", "runsOn": "server", "tech": "SD 1.5 + LCM-LoRA via OpenVINO on CPU (self-hosted)", "credits": 4, "status": "todo", "batch": "S6" },
+        { "id": "magic-write", "name": "AI text / caption writer", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "llama.cpp + Qwen2.5-1.5B-Instruct GGUF on CPU", "credits": 1, "status": "todo", "batch": "S5" }
+      ]
+    },
+    {
+      "id": "self-hosted-ai",
+      "name": "Self-hosted AI (docs/SELF_HOSTED_AI.md, no external APIs)",
+      "features": [
+        { "id": "ai-framework", "name": "AI framework: model registry + download script, ONNX/OpenCV.js workers, model manager, Python core utils, jobs API (progress, cancel, WebSocket), AI Studio panel, AI Models page, mask tools, before/after, tiers", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "onnxruntime-web, OpenCV.js, FastAPI, Celery, OpenCV, ONNX Runtime", "batch": "S0", "status": "done" },
+        { "id": "refine-edge", "name": "Refine edge, matting, magic wand / color range", "phase": 3, "priority": "P1", "runsOn": "browser", "tech": "Refine edge (guided filter on the service), magic wand / color range in Lab (browser, instant), shared in every AI mask editor", "batch": "S1", "status": "done" },
+        { "id": "object-swap", "name": "Object swap with an image + color swap", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Object Swap Mode A: SAM/brush selection, Object Eraser fill, replacement cut-out (own alpha or BG Remover), fit on the old base, Reinhard + luminance harmonize, contact/cast shadow, grain; Recolor Object in LAB keeping shading", "batch": "S2", "status": "done" },
+        { "id": "bg-generator", "name": "Background generator (procedural backgrounds, harmonize, shadow, reflection)", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Background Studio: procedural studio sweep, radial light, bokeh, fractal noise, dots, stripes, plain or blurred original; harmonize, contact/cast/floating shadow, glossy reflection", "batch": "S2", "status": "done" },
+        { "id": "product-photo", "name": "Product photo tools (shadows, backdrop, marketplace sizes, batch)", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Product Photo: cut-out centred on 1:1 / 4:5 / 3:4 canvas (500-4000 px), padding, white / studio / transparent backdrop, shadow, reflection; batch mode for many photos not built yet", "batch": "S2", "status": "in_progress" },
+        { "id": "portrait-blur", "name": "Portrait / depth blur, fog, 3D parallax", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Portrait Blur + depth fog done (S3): Depth Anything V2 Small (Apache-2.0) + U2-Netp subject, layered disc (bokeh) blur with highlight boost, focus subject/near/far; fast tier blurs by the subject mask. 3D parallax animation not built yet", "batch": "S3", "status": "in_progress" },
+        { "id": "sky-replace", "name": "Sky replace", "phase": 3, "priority": "P2", "runsOn": "server", "tech": "Sky Replace done (S3): sky mask from colour, brightness, low texture and connection to the top edge, grown back to edges, guided filter; 5 procedural skies with clouds; foreground relit and edge colours cleaned; paint to override", "batch": "S3", "status": "done" },
+        { "id": "enhance-denoise", "name": "Enhance, denoise, JPEG cleanup, low-light", "phase": 3, "priority": "P2", "runsOn": "server", "tech": "Enhance & Restore done (S3): auto (grey-world + CLAHE + vibrance), denoise / JPEG cleanup (non-local means), low-light (LIME-style illumination map), sharpen. NAFNet/SCUNet not used", "batch": "S3", "status": "done" },
+        { "id": "smart-crop-scale", "name": "Smart crop and content-aware scale", "phase": 3, "priority": "P2", "runsOn": "server", "tech": "Done (S3): Smart Crop = spectral-residual saliency + YuNet faces (+ U2-Netp subject in best), best window by integral image; Content-Aware Scale = seam carving (numpy DP) on a 0.5 MP copy, applied to the full image as a column warp, faces/subject protected", "batch": "S3", "status": "done" },
+        { "id": "face-swap", "name": "Local face swap from a reference photo", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "YuNet + OpenCV five-point face alignment, local color correction and soft blending, one consenting face per source and target", "batch": "Windows offline upgrade", "status": "done" },
+        { "id": "face-reshape-morph", "name": "Liquify, face-aware reshape, morph animation", "phase": 4, "priority": "P2", "runsOn": "browser", "tech": "MediaPipe Face Landmarker + TPS/MLS warp + Delaunay morph", "batch": "S4", "status": "todo" },
+        { "id": "mockups", "name": "Mockup generator", "phase": 4, "priority": "P2", "runsOn": "server", "tech": "perspective/mesh warp + displacement + shading maps", "batch": "S4", "status": "todo" },
+        { "id": "grab-text-font-finder", "name": "Grab text into editable layers, text remover, font finder", "phase": 4, "priority": "P2", "runsOn": "server", "tech": "PaddleOCR + LaMa + Google Fonts matching", "batch": "S5", "status": "todo" },
+        { "id": "translate-design", "name": "Translate design (Indian languages)", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "IndicTrans2 distilled on CPU", "batch": "S5", "status": "todo" },
+        { "id": "text-to-vector", "name": "Text to vector", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "SD 1.5 flat style + our tracer", "batch": "S6", "status": "todo" },
+        { "id": "own-model-training", "name": "Fine-tune our own models (BiRefNet, SD 1.5 LoRA festival styles)", "phase": 5, "priority": "P2", "runsOn": "gpu", "tech": "Kaggle/Colab notebooks, export to ONNX/OpenVINO", "batch": "S7", "status": "todo" }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export and download",
+      "features": [
+        { "id": "export-png-jpg-webp", "name": "PNG, JPG, WebP export", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "canvas.toBlob", "status": "done" },
+        { "id": "export-quality", "name": "Quality slider 10-100", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "toBlob quality", "status": "done" },
+        { "id": "export-scale", "name": "Scale 0.5x-4x and custom px", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Fabric multiplier", "status": "done" },
+        { "id": "export-dpi", "name": "DPI 72/150/300 metadata", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "PNG pHYs / JPEG JFIF patch", "status": "done" },
+        { "id": "export-transparent", "name": "Transparent background", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "Hide bg layer on export", "status": "done" },
+        { "id": "export-size-estimate", "name": "Estimated file size preview", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "Render blob in worker", "status": "done" },
+        { "id": "export-pdf", "name": "Standard PDF (multi-page)", "phase": 1, "priority": "P0", "runsOn": "browser", "tech": "pdf-lib / jsPDF", "status": "done" },
+        { "id": "export-svg", "name": "SVG export", "phase": 1, "priority": "P1", "runsOn": "browser", "tech": "Fabric toSVG", "status": "done" },
+        { "id": "export-target-size", "name": "Compress to target KB", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "Binary search on quality", "status": "todo" },
+        { "id": "export-avif", "name": "AVIF export", "phase": 2, "priority": "P2", "runsOn": "server", "tech": "pyvips / sharp", "status": "todo" },
+        { "id": "export-batch-zip", "name": "Batch export ZIP", "phase": 2, "priority": "P1", "runsOn": "browser", "tech": "JSZip", "status": "todo" },
+        { "id": "export-print-pdf", "name": "Print PDF: CMYK, bleed, crop marks", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Ghostscript / reportlab + ICC", "status": "todo" },
+        { "id": "export-gif-mp4", "name": "GIF / MP4 export", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "ffmpeg", "status": "todo" }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "features": [
+        { "id": "auth", "name": "Login with Google and email", "phase": 2, "priority": "P0", "runsOn": "server", "tech": "Auth.js + FastAPI JWT", "status": "todo" },
+        { "id": "dashboard", "name": "Dashboard with designs and folders", "phase": 2, "priority": "P0", "runsOn": "server", "tech": "Next.js + API", "status": "todo" },
+        { "id": "cloud-save", "name": "Save project JSON and assets to cloud", "phase": 2, "priority": "P0", "runsOn": "server", "tech": "Postgres + S3 presigned upload", "status": "todo" },
+        { "id": "stock-photos", "name": "Stock photos search", "phase": 2, "priority": "P1", "runsOn": "server", "tech": "Unsplash + Pexels API", "status": "todo" },
+        { "id": "share-link", "name": "Share view link", "phase": 2, "priority": "P2", "runsOn": "server", "tech": "Signed public link", "status": "todo" },
+        { "id": "jobs", "name": "Job queue and status (WebSocket)", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "Celery + Redis or in-process runner; job folders on disk; WebSocket progress (built in S0, Redis path not yet run)", "status": "in_progress" },
+        { "id": "credits", "name": "Credits system and daily reset", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "Ledger table", "status": "todo" },
+        { "id": "payments", "name": "Plans and payments", "phase": 3, "priority": "P0", "runsOn": "server", "tech": "Razorpay subscriptions", "status": "todo" },
+        { "id": "admin", "name": "Admin panel: templates, users, analytics", "phase": 3, "priority": "P1", "runsOn": "server", "tech": "Next.js admin route", "status": "todo" },
+        { "id": "collaboration", "name": "Real-time collaboration and comments", "phase": 5, "priority": "P2", "runsOn": "server", "tech": "Yjs + WebSocket", "status": "todo" }
+      ]
+    }
+  ]
+}
